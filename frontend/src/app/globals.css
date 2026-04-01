@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+
+  /* ── Background Layers ── */
+  --color-background: #080a12;
+  --color-bg-2: #0e1018;
+  --color-surface: #141620;
+  --color-surface-2: #1c1f2e;
+  --color-surface-3: #252840;
+
+  /* ── Primary — Electric Sapphire ── */
+  --color-primary: #4666FF;
+  --color-primary-hover: #3355ee;
+  --color-primary-dim: rgba(70, 102, 255, 0.12);
+  --color-primary-glow: rgba(70, 102, 255, 0.25);
+
+  /* ── Accent ── */
+  --color-accent: #a78bfa;
+  --color-accent-warm: #ffa94d;
+
+  /* ── Text ── */
+  --color-foreground: #e8ebf4;
+  --color-muted: #8892a4;
+  --color-text-3: #4a5268;
+
+  /* ── Borders ── */
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-2: rgba(255, 255, 255, 0.12);
+  --color-border-hover: rgba(70, 102, 255, 0.3);
+  --color-border-focus: rgba(70, 102, 255, 0.5);
+
+  /* ── Semantic ── */
+  --color-success: #10d9a0;
+  --color-danger: #ff4466;
+  --color-warning: #ffa94d;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(70, 102, 255, 0.3);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  *:focus-visible {
+    outline: 2px solid rgba(70, 102, 255, 0.6);
+    outline-offset: 2px;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  /* ── Glass Surface ── */
+  .glass {
+    background: rgba(14, 16, 24, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+  }
+
+  .card-hover {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card-hover:hover {
+    border-color: rgba(70, 102, 255, 0.25);
+    box-shadow: 0 0 48px rgba(70, 102, 255, 0.07), 0 8px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  /* ── Card lift ── */
+  .card-lift {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 40px rgba(70, 102, 255, 0.08);
+  }
+
+  /* ── Primary Button ── */
+  .gradient-btn {
+    background: #4666FF;
+    color: white;
+    border: none;
+    transition: all 0.2s ease;
+  }
+  .gradient-btn:hover {
+    background: #3355ee;
+    box-shadow: 0 0 32px rgba(70, 102, 255, 0.45), 0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ── Gradient Text ── */
+  .gradient-text {
+    background: linear-gradient(135deg, #4666FF 0%, #8b5cf6 55%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Glow ── */
+  .glow-primary {
+    box-shadow: 0 0 40px rgba(70, 102, 255, 0.2), 0 0 80px rgba(70, 102, 255, 0.05);
+  }
+}
+
+/* ── KaTeX ── */
+.katex-display { margin: 0.5em 0; }
+.katex { font-size: 1.1em; }
+
+/* ── Spinner ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
